@@ -148,7 +148,7 @@ export const Gallery: React.FC = () => {
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop";
+                    (e.target as HTMLImageElement).src = "https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/hero.jpg";
                   }}
                 />
 

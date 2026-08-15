@@ -340,7 +340,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             className="max-h-full max-w-full w-auto h-auto object-contain pointer-events-none filter brightness-105"
             referrerPolicy="no-referrer"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop";
+              (e.target as HTMLImageElement).src = "https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/hero.jpg";
             }}
           />
 

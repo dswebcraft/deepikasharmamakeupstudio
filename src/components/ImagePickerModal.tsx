@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Image as ImageIcon, Sparkles, Filter, HardDrive, ExternalLink, RefreshCw, Upload, Copy, CheckCheck, AlertCircle } from 'lucide-react';
+import { X, Check, Image as ImageIcon, Sparkles, HardDrive, ExternalLink, RefreshCw, Upload, Copy, CheckCheck, AlertCircle } from 'lucide-react';
 import { GITHUB_STUDIO_IMAGES } from '../config/githubImages';
 import { compressImageFile, formatGoogleDriveDirectUrl } from '../utils/imageStorage';
 
@@ -19,10 +19,9 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
   currentImage = ""
 }) => {
   // Only 2 tabs: 'drive' and 'presets'
-  const [activeTab, setActiveTab] = useState<'drive' | 'presets'>('drive');
+  const [activeTab, setActiveTab] = useState<'drive' | 'presets'>('presets');
   const [selectedUrl, setSelectedUrl] = useState<string>(currentImage);
   const [driveLink, setDriveLink] = useState<string>('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -37,7 +36,7 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
     }
   }, [isOpen, currentImage]);
 
-  // Handle ESC key to close modal for Edge, Chrome & Firefox
+  // Handle ESC key to close modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -50,15 +49,10 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
 
   if (!isOpen) return null;
 
-  const categories = ['All', 'Bridal', 'Party', 'Hair Styling', 'General'];
-
   const filteredImages = GITHUB_STUDIO_IMAGES.filter(img => {
-    const matchesCategory = selectedCategory === 'All' || img.category === selectedCategory;
-    const matchesSearch = !searchQuery.trim() || 
-      img.label.toLowerCase().includes(searchQuery.toLowerCase()) || 
-      img.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      img.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return img.label.toLowerCase().includes(q) || img.name.toLowerCase().includes(q);
   });
 
   const handleApply = () => {
@@ -154,7 +148,7 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-serif font-bold text-amber-100 leading-tight">{title}</h3>
-              <p className="text-[11px] sm:text-xs text-neutral-400">Select photo from DSWebcraft Drive or Studio Presets</p>
+              <p className="text-[11px] sm:text-xs text-neutral-400">Select photo from Studio Photos or DSWebcraft Drive</p>
             </div>
           </div>
           <button
@@ -170,6 +164,17 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
         <div className="px-4 sm:px-6 pt-2.5 border-b border-neutral-800 bg-neutral-950/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex gap-2">
             <button
+              onClick={() => setActiveTab('presets')}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
+                activeTab === 'presets'
+                  ? 'border-amber-400 text-amber-300 bg-neutral-800/90 shadow-inner'
+                  : 'border-transparent text-neutral-400 hover:text-neutral-200'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>Studio Photos ({GITHUB_STUDIO_IMAGES.length})</span>
+            </button>
+            <button
               onClick={() => setActiveTab('drive')}
               className={`px-3.5 sm:px-5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
                 activeTab === 'drive'
@@ -180,17 +185,6 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
               <HardDrive className="w-3.5 h-3.5 text-amber-400" />
               <span>DSWebcraft Google Drive</span>
             </button>
-            <button
-              onClick={() => setActiveTab('presets')}
-              className={`px-3.5 sm:px-5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
-                activeTab === 'presets'
-                  ? 'border-amber-400 text-amber-300 bg-neutral-800/90 shadow-inner'
-                  : 'border-transparent text-neutral-400 hover:text-neutral-200'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Studio Presets ({GITHUB_STUDIO_IMAGES.length})</span>
-            </button>
           </div>
 
           {/* Quick Search inside Presets Tab */}
@@ -200,40 +194,81 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search presets..."
-                className="w-full sm:w-44 px-3 py-1 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-amber-400"
+                placeholder="Search photos..."
+                className="w-full sm:w-48 px-3 py-1 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-amber-400"
               />
             </div>
           )}
         </div>
 
-        {/* Category Filters (Only when on Presets tab) */}
-        {activeTab === 'presets' && (
-          <div className="px-4 sm:px-6 py-2 bg-neutral-950/40 border-b border-neutral-800/80 flex items-center gap-1.5 overflow-x-auto shrink-0">
-            <span className="text-[11px] text-neutral-400 font-medium mr-1 flex items-center gap-1">
-              <Filter className="w-3 h-3 text-amber-400" />
-              <span>Category:</span>
-            </span>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-0.5 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-amber-400 text-neutral-950 shadow-sm font-bold'
-                    : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Modal Scrollable Body - flex-1 overflow-y-auto min-h-0 */}
         <div className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-5 space-y-4">
           
-          {/* TAB 1: DSWebcraft Google Drive & Drag and Drop */}
+          {/* TAB 1: Studio Photos (Real Images) */}
+          {activeTab === 'presets' && (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {filteredImages.map((img, idx) => {
+                  const isSelected = selectedUrl === img.url || selectedUrl === img.rawUrl;
+                  return (
+                    <div
+                      key={idx}
+                      onClick={() => {
+                        setSelectedUrl(img.url);
+                        setStatusMessage({ type: 'success', text: `Selected: ${img.label}` });
+                      }}
+                      className={`group relative rounded-xl overflow-hidden border-2 cursor-pointer transition-all duration-150 flex flex-col bg-neutral-950 ${
+                        isSelected
+                          ? 'border-amber-400 ring-2 ring-amber-400/40 shadow-lg scale-[1.02]'
+                          : 'border-neutral-800 hover:border-neutral-600'
+                      }`}
+                    >
+                      <div className="relative aspect-[3/4] w-full bg-neutral-950 overflow-hidden">
+                        <img
+                          src={img.rawUrl}
+                          alt={img.label}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = `https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/${encodeURIComponent(img.name)}`;
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/10 opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                        {/* Selected Checkmark Badge */}
+                        {isSelected && (
+                          <div className="absolute top-2 right-2 p-1 rounded-full bg-amber-400 text-neutral-950 shadow-lg">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="p-2 bg-neutral-900 border-t border-neutral-800">
+                        <p className="text-[11px] font-semibold text-neutral-100 line-clamp-1" title={img.label}>
+                          {img.label}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {filteredImages.length === 0 && (
+                <div className="text-center py-8 text-neutral-400 space-y-2">
+                  <p className="text-xs">No photo found matching "{searchQuery}".</p>
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="px-3 py-1 rounded-lg bg-neutral-800 text-amber-300 text-xs font-semibold"
+                  >
+                    Clear Search
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: DSWebcraft Google Drive & Drag and Drop */}
           {activeTab === 'drive' && (
             <div className="space-y-4">
               
@@ -284,39 +319,43 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
                 </div>
               </div>
 
-              {/* Drag & Drop / File Select Zone */}
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragOver(true);
-                }}
+              {/* Direct Drag and Drop or File Upload Box */}
+              <div 
+                onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
                 onDragLeave={() => setIsDragOver(false)}
                 onDrop={handleFileDrop}
-                className={`p-6 border-2 border-dashed rounded-2xl text-center space-y-2 transition-all ${
-                  isDragOver
-                    ? 'border-amber-400 bg-amber-500/10 scale-[1.01]'
-                    : 'border-neutral-700 bg-neutral-950/60 hover:border-amber-500/40'
+                className={`p-6 sm:p-8 rounded-2xl border-2 border-dashed transition-all text-center flex flex-col items-center justify-center gap-3 bg-neutral-950/60 ${
+                  isDragOver 
+                    ? 'border-amber-400 bg-amber-400/10' 
+                    : 'border-neutral-700 hover:border-amber-500/50'
                 }`}
               >
-                <div className="p-3 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 inline-block">
+                <div className="p-3 rounded-full bg-neutral-900 border border-amber-500/30 text-amber-400 shadow-md">
                   <Upload className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-neutral-200">
-                    Drag and Drop any photo here from your folder
+                  <p className="text-xs sm:text-sm font-semibold text-neutral-200">
+                    Drag &amp; Drop photo here, or browse from computer/phone
                   </p>
-                  <p className="text-[11px] text-neutral-400">or click to browse from computer / mobile</p>
+                  <p className="text-[11px] text-neutral-400 mt-1">
+                    Supports JPG, PNG, WEBP (auto-compressed for fastest loading)
+                  </p>
                 </div>
 
-                <label className="inline-block mt-2 px-4 py-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-xs font-bold text-amber-300 cursor-pointer transition">
-                  <span>Browse File</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFileInputChange}
-                    className="hidden"
+                <label className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer transition shadow-md flex items-center gap-2">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Browse Device Files</span>
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    className="hidden" 
+                    onChange={handleFileInputChange} 
                   />
                 </label>
+
+                {isProcessing && (
+                  <p className="text-xs text-amber-300 animate-pulse">Processing &amp; optimizing image...</p>
+                )}
               </div>
 
               {/* Status Message */}
@@ -340,7 +379,7 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
                     className="w-16 h-20 sm:w-20 sm:h-24 object-cover rounded-xl border border-amber-400 shadow-md shrink-0"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop";
+                      (e.target as HTMLImageElement).src = "https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/hero.jpg";
                     }}
                   />
                   <div className="flex-1 min-w-0 text-xs space-y-1">
@@ -353,78 +392,6 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
                 </div>
               )}
 
-            </div>
-          )}
-
-          {/* TAB 2: Studio Presets (Curated Real Photos) */}
-          {activeTab === 'presets' && (
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                {filteredImages.map((img, idx) => {
-                  const isSelected = selectedUrl === img.url || selectedUrl === img.rawUrl;
-                  return (
-                    <div
-                      key={idx}
-                      onClick={() => {
-                        setSelectedUrl(img.url);
-                        setStatusMessage({ type: 'success', text: `Selected: ${img.label}` });
-                      }}
-                      className={`group relative rounded-xl overflow-hidden border-2 cursor-pointer transition-all duration-150 flex flex-col bg-neutral-950 ${
-                        isSelected
-                          ? 'border-amber-400 ring-2 ring-amber-400/40 shadow-lg scale-[1.02]'
-                          : 'border-neutral-800 hover:border-neutral-600'
-                      }`}
-                    >
-                      <div className="relative aspect-[3/4] w-full bg-neutral-950 overflow-hidden">
-                        <img
-                          src={img.rawUrl}
-                          alt={img.label}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop";
-                          }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 opacity-70 group-hover:opacity-90 transition-opacity" />
-
-                        {/* Selected Checkmark Badge */}
-                        {isSelected && (
-                          <div className="absolute top-2 right-2 p-1 rounded-full bg-amber-400 text-neutral-950 shadow-lg">
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          </div>
-                        )}
-
-                        {/* Category Badge */}
-                        <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-neutral-900/90 text-[9px] font-bold text-amber-300 border border-amber-500/30">
-                          {img.category}
-                        </span>
-                      </div>
-
-                      <div className="p-2 bg-neutral-900 border-t border-neutral-800">
-                        <p className="text-[11px] font-semibold text-neutral-100 line-clamp-1" title={img.label}>
-                          {img.label}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {filteredImages.length === 0 && (
-                <div className="text-center py-8 text-neutral-400 space-y-2">
-                  <p className="text-xs">No preset found matching "{searchQuery}".</p>
-                  <button
-                    onClick={() => {
-                      setSearchQuery('');
-                      setSelectedCategory('All');
-                    }}
-                    className="px-3 py-1 rounded-lg bg-neutral-800 text-amber-300 text-xs font-semibold"
-                  >
-                    Reset Filter
-                  </button>
-                </div>
-              )}
             </div>
           )}
 

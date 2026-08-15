@@ -82,7 +82,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
                   className="w-full h-full object-cover object-top filter brightness-105"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop";
+                    (e.target as HTMLImageElement).src = "https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/founder.jpg";
                   }}
                 />
 

@@ -48,7 +48,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Complete bridal hair styling with flower accessories",
       "Lehenga / Saree & Dupatta draping included"
     ],
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+    image: "./images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%201.jpg",
     popular: true
   },
   {
@@ -66,7 +66,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Deluxe bridal hair design with hair extensions setup",
       "Double dupatta draping & jewelry fixing"
     ],
-    image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+    image: "./images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%2024.jpg",
     popular: true
   },
   {
@@ -83,7 +83,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Textured hairstyle or romantic waves",
       "Dupatta / Chunni pinning"
     ],
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop"
+    image: "./images/bridal-6.jpg"
   },
   {
     id: "reception-glam",
@@ -99,7 +99,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Statement lip & sharp contouring",
       "Gown or Indo-western outfit draping"
     ],
-    image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop"
+    image: "./images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%206.jpg"
   },
   {
     id: "party-makeup",
@@ -115,7 +115,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Standard party hair styling (curls/straight/bun)",
       "Saree or Dupatta setting"
     ],
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop"
+    image: "./images/Deepikamakeupstudiobbk%20Party%20Makeup%20Brabanki%201.jpg"
   },
   {
     id: "haldi-mehndi",
@@ -131,7 +131,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Floral braid or half-up hairstyle",
       "Lightweight long-wear formulation"
     ],
-    image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop"
+    image: "./images/party-2.jpg"
   },
   {
     id: "hair-styling",
@@ -146,7 +146,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Accessory & fresh flower pinning",
       "Long-hold setting spray"
     ],
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1000&auto=format&fit=crop"
+    image: "./images/Hairstyle-client-review-barabanki-deepika4.jpg.jpg"
   },
   {
     id: "draping-service",
@@ -160,7 +160,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Double dupatta canopy fixing",
       "Comfort-fit security pinning"
     ],
-    image: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1000&auto=format&fit=crop"
+    image: "./images/Saree,lahenga%20drappingbarabanki-deepika.jpg.jpg"
   }
 ];
 

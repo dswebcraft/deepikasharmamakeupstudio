@@ -31,7 +31,7 @@ export const JsonLdSchema: React.FC = () => {
     '@type': 'BeautySalon',
     '@id': `${domain}/#salon`,
     'name': BUSINESS_NAME,
-    'image': 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop',
+    'image': 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/hero.jpg',
     'description': 'Premier Lakmé Certified bridal makeup studio & professional beauty academy by Deepika Sharma. Specialized in HD Bridal Makeup, Airbrushing, Engagement, Party Makeup & Certified Academy Courses.',
     'url': domain,
     'telephone': BUSINESS_PHONE,

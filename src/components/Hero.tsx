@@ -57,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAIChat }) => {
       <div 
         className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none mix-blend-overlay scale-110 will-change-transform"
         style={{ 
-          backgroundImage: `url('https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1920&auto=format&fit=crop')`,
+          backgroundImage: `url('./images/hero.jpg')`,
           transform: `translate3d(0, ${scrollY * 0.35}px, 0)`
         }} 
       />
@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAIChat }) => {
                   className="w-full h-80 sm:h-[420px] object-cover object-top rounded-2xl filter brightness-105"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop";
+                    (e.target as HTMLImageElement).src = "https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/hero.jpg";
                   }}
                 />
 
