@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Check, Image as ImageIcon, Upload, Eye, Sparkles, Filter, Link2 } from 'lucide-react';
 import { GITHUB_STUDIO_IMAGES, GitHubStudioImage } from '../config/githubImages';
+import { compressImageFile } from '../utils/imageStorage';
 
 interface ImagePickerModalProps {
   isOpen: boolean;
@@ -21,6 +22,7 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
   const [selectedUrl, setSelectedUrl] = useState<string>(currentImage);
   const [customLink, setCustomLink] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'repo' | 'upload' | 'url'>('repo');
+  const [isUploading, setIsUploading] = useState<boolean>(false);
 
   if (!isOpen) return null;
 
@@ -37,16 +39,25 @@ export const ImagePickerModal: React.FC<ImagePickerModalProps> = ({
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          setSelectedUrl(reader.result);
-        }
-      };
-      reader.readAsDataURL(file);
+      setIsUploading(true);
+      try {
+        const compressedDataUrl = await compressImageFile(file, 1400, 0.88);
+        setSelectedUrl(compressedDataUrl);
+      } catch (err) {
+        console.error("Compression error:", err);
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            setSelectedUrl(reader.result);
+          }
+        };
+        reader.readAsDataURL(file);
+      } finally {
+        setIsUploading(false);
+      }
     }
   };
 
