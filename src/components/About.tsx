@@ -67,7 +67,14 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
           
           {/* Artist Photo Frame */}
           <ScrollReveal direction="right" delay={0.2} className="lg:col-span-5 flex flex-col h-full relative group">
-            <div className="relative rounded-3xl overflow-hidden border border-amber-500/30 p-2.5 bg-neutral-900 shadow-2xl flex flex-col h-full justify-between">
+            <div 
+              className={`relative rounded-3xl overflow-hidden border border-amber-500/30 p-2.5 bg-neutral-900 shadow-2xl flex flex-col h-full justify-between ${
+                isAdmin ? 'cursor-pointer ring-2 ring-amber-400/40 hover:border-amber-400' : ''
+              }`}
+              onClick={() => {
+                if (isAdmin) setIsPickerOpen(true);
+              }}
+            >
               <div className="relative flex-1 min-h-[400px] w-full rounded-2xl overflow-hidden bg-neutral-950">
                 <img
                   src={activePhoto}
@@ -82,12 +89,15 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
                 {/* Upload Overlay Button (Admin Only) */}
                 {isAdmin && (
                   <button
-                    onClick={() => setIsPickerOpen(true)}
-                    className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-neutral-950/85 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer hover:bg-neutral-800 transition-all flex items-center gap-1.5 shadow-lg animate-in fade-in"
-                    title="Choose picture from GitHub Gallery or Upload (Owner Admin)"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsPickerOpen(true);
+                    }}
+                    className="absolute top-4 right-4 z-20 px-3.5 py-2 rounded-full bg-neutral-950/95 backdrop-blur-md border border-amber-400 text-amber-300 text-xs font-bold cursor-pointer hover:bg-neutral-800 hover:text-white transition-all flex items-center gap-1.5 shadow-xl animate-in fade-in"
+                    title="Choose picture from Studio Gallery or Upload (Owner Admin)"
                   >
-                    <Camera className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{customPhoto ? 'Change Photo' : 'Change Photo'}</span>
+                    <Camera className="w-4 h-4 text-amber-400" />
+                    <span>Change Photo</span>
                   </button>
                 )}
 
