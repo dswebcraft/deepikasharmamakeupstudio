@@ -12,7 +12,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAIChat }) => {
   const { isAdmin } = useAdmin();
-  const [heroImage, setHeroImage] = useState<string>("https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop");
+  const [heroImage, setHeroImage] = useState<string>("./images/hero.jpg");
   const [scrollY, setScrollY] = useState<number>(0);
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
 

@@ -17,7 +17,7 @@ export const BUSINESS_INSTAGRAM_LINK = "https://instagram.com/deepikamakeupstudi
 export const BUSINESS_FACEBOOK_HANDLE = "Deepika Sharma Makeup Studio & Academy";
 export const BUSINESS_FACEBOOK_LINK = "https://www.facebook.com/profile.php?id=61582124738749";
 export const BUSINESS_YOUTUBE_LINK = "https://youtube.com/@deepikamakeupstudiobbk";
-export const BUSINESS_FOUNDER_IMAGE = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop";
+export const BUSINESS_FOUNDER_IMAGE = "./images/founder.jpg";
 
 export interface ServiceItem {
   id: string;

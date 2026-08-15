@@ -6,159 +6,159 @@ export interface GitHubStudioImage {
   label: string;
 }
 
-// Curated high-definition studio & bridal image gallery
+// Studio & Bridal Real Image Gallery linked to public/images/
 export const GITHUB_STUDIO_IMAGES: GitHubStudioImage[] = [
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 1.jpg",
-    url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+    name: "hero.jpg",
+    url: "./images/hero.jpg",
+    rawUrl: "./images/hero.jpg",
     category: "Bridal",
-    label: "Royal Red Bridal Glam Close-Up (Signature)"
+    label: "Royal Red Bridal Glam (Signature Look)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 6.jpg",
-    url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+    name: "bridal-1.jpg",
+    url: "./images/bridal-1.jpg",
+    rawUrl: "./images/bridal-1.jpg",
     category: "Bridal",
-    label: "Full Royal Embroidered Bridal Lehenga Pose"
+    label: "Royal Red Bridal Glam Close-Up (Bridal 1)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 13.jpg",
-    url: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1200&auto=format&fit=crop",
+    name: "bridal-2.jpg",
+    url: "./images/bridal-2.jpg",
+    rawUrl: "./images/bridal-2.jpg",
     category: "Bridal",
-    label: "HD Bridal Eye & Jewelry Portrait 13"
+    label: "Full Royal Embroidered Bridal Lehenga Pose (Bridal 2)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 2.jpg",
-    url: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1200&auto=format&fit=crop",
+    name: "bridal-3.jpg",
+    url: "./images/bridal-3.jpg",
+    rawUrl: "./images/bridal-3.jpg",
     category: "Bridal",
-    label: "Traditional Indian Bride Look 2"
+    label: "HD Bridal Eye & Jewelry Portrait (Bridal 3)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 24.jpg",
-    url: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop",
+    name: "bridal-4.jpg",
+    url: "./images/bridal-4.jpg",
+    rawUrl: "./images/bridal-4.jpg",
     category: "Bridal",
-    label: "Airbrush Luxury Bridal Portrait 24"
+    label: "Traditional Indian Bride Look (Bridal 4)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 25.jpg",
-    url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
+    name: "bridal-5.jpg",
+    url: "./images/bridal-5.jpg",
+    rawUrl: "./images/bridal-5.jpg",
     category: "Bridal",
-    label: "Bridal Smile & Mathapatti Pose 25"
+    label: "Airbrush Luxury Bridal Portrait (Bridal 5)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki 31.jpg",
-    url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop",
+    name: "bridal-6.jpg",
+    url: "./images/bridal-6.jpg",
+    rawUrl: "./images/bridal-6.jpg",
     category: "Bridal",
-    label: "Royal Wedding Bride Makeover 31"
+    label: "Bridal Smile & Mathapatti Pose (Bridal 6)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki before.jpg",
-    url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop",
+    name: "bridal-7.jpg",
+    url: "./images/bridal-7.jpg",
+    rawUrl: "./images/bridal-7.jpg",
     category: "Bridal",
-    label: "Natural Skin Raw Portrait (Before)"
+    label: "Royal Wedding Bride Makeover (Bridal 7)"
   },
   {
-    name: "Deepikamakeupstudiobbk Bridal Makeup Brabanki.jpg",
-    url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
+    name: "bridal-before.jpg",
+    url: "./images/bridal-before.jpg",
+    rawUrl: "./images/bridal-before.jpg",
     category: "Bridal",
-    label: "Studio Bridal Transformation"
+    label: "Natural Skin Raw Portrait (Before Look)"
   },
   {
     name: "bridal-makeup-client-review-barabanki-deepika.jp.jpg",
-    url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+    url: "./images/bridal-makeup-client-review-barabanki-deepika.jp.jpg",
+    rawUrl: "./images/bridal-makeup-client-review-barabanki-deepika.jp.jpg",
     category: "Bridal",
     label: "Barabanki Happy Bride Client Review"
   },
   {
-    name: "Deepikamakeupstudiobbk Party Makeup Brabanki 1.jpg",
-    url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
+    name: "party-1.jpg",
+    url: "./images/party-1.jpg",
+    rawUrl: "./images/party-1.jpg",
     category: "Party",
     label: "Glam Cocktail / Party Glow 1"
   },
   {
-    name: "Deepikamakeupstudiobbk Party Makeup Brabanki 2.jpg",
-    url: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop",
+    name: "party-2.jpg",
+    url: "./images/party-2.jpg",
+    rawUrl: "./images/party-2.jpg",
     category: "Party",
     label: "Engagement / Reception Makeover 2"
   },
   {
-    name: "Deepikamakeupstudiobbk Party Makeup Brabanki 16.jpg",
-    url: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=1000&auto=format&fit=crop",
+    name: "party-3.jpg",
+    url: "./images/party-3.jpg",
+    rawUrl: "./images/party-3.jpg",
     category: "Party",
-    label: "Dewy Glass-Skin Festive Look 16"
+    label: "Dewy Glass-Skin Festive Look 3"
   },
   {
     name: "party-makeup-client-review-barabanki-deepika2.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000&auto=format&fit=crop",
+    url: "./images/party-makeup-client-review-barabanki-deepika2.jpg.jpg",
+    rawUrl: "./images/party-makeup-client-review-barabanki-deepika2.jpg.jpg",
     category: "Party",
     label: "Party Client Glow Review 2"
   },
   {
     name: "party-makeup-client-review-barabanki-deepika4.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
+    url: "./images/party-makeup-client-review-barabanki-deepika4.jpg.jpg",
+    rawUrl: "./images/party-makeup-client-review-barabanki-deepika4.jpg.jpg",
     category: "Party",
     label: "Party Makeover Client Review 4"
   },
   {
-    name: "Hairstyle-client-review-barabanki-deepika4.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1000&auto=format&fit=crop",
+    name: "hair-1.jpg",
+    url: "./images/hair-1.jpg",
+    rawUrl: "./images/hair-1.jpg",
     category: "Hair Styling",
-    label: "Bridal Floral Hair Styling & Braid 4"
+    label: "Bridal Floral Hair Styling & Braid 1"
   },
   {
-    name: "Hairstyle-client-review-barabanki-deepika5.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
+    name: "hair-2.jpg",
+    url: "./images/hair-2.jpg",
+    rawUrl: "./images/hair-2.jpg",
     category: "Hair Styling",
-    label: "Textured Bun & Rose Accessory Hair 5"
+    label: "Textured Bun & Rose Accessory Hair 2"
   },
   {
-    name: "Hairstyle-client-review-barabanki-deepika6.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1000&auto=format&fit=crop",
+    name: "hair-3.jpg",
+    url: "./images/hair-3.jpg",
+    rawUrl: "./images/hair-3.jpg",
     category: "Hair Styling",
-    label: "Traditional South & North Indian Bridal Braid 6"
+    label: "Traditional South & North Indian Bridal Braid 3"
   },
   {
-    name: "Saree,lahenga drappingbarabanki-deepika.jpg.jpg",
-    url: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1000&auto=format&fit=crop",
+    name: "draping-1.jpg",
+    url: "./images/draping-1.jpg",
+    rawUrl: "./images/draping-1.jpg",
     category: "General",
     label: "Saree & Lehenga Premium Draping Artistry"
   },
   {
-    name: "founder_portrait_deepika.jpg",
-    url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop",
+    name: "founder.jpg",
+    url: "./images/founder.jpg",
+    rawUrl: "./images/founder.jpg",
     category: "General",
     label: "Deepika Sharma - Master Artist Portrait"
   },
   {
-    name: "academy_masterclass_session.jpg",
-    url: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1000&auto=format&fit=crop",
+    name: "academy-1.jpg",
+    url: "./images/academy-1.jpg",
+    rawUrl: "./images/academy-1.jpg",
     category: "General",
     label: "Academy Makeup Masterclass Training"
   },
   {
-    name: "studio_vanity_interior.jpg",
-    url: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=1000&auto=format&fit=crop",
-    rawUrl: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=1000&auto=format&fit=crop",
+    name: "studio-1.jpg",
+    url: "./images/studio-1.jpg",
+    rawUrl: "./images/studio-1.jpg",
     category: "General",
     label: "Studio Luxury Mirror Vanity & Lighting"
   }
