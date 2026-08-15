@@ -11,11 +11,103 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: "50mb" }));
+  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
+  // File persistence for cross-device synchronization
+  const DATA_DIR = path.join(process.cwd(), "data");
+  const IMAGES_FILE = path.join(DATA_DIR, "saved-images.json");
+
+  let serverImagesCache: Record<string, string> = {};
+
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (fs.existsSync(IMAGES_FILE)) {
+      const raw = fs.readFileSync(IMAGES_FILE, "utf-8");
+      serverImagesCache = JSON.parse(raw);
+    }
+  } catch (err) {
+    console.error("Error initializing saved-images cache:", err);
+  }
+
+  function persistImagesToFile() {
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(IMAGES_FILE, JSON.stringify(serverImagesCache, null, 2), "utf-8");
+    } catch (err) {
+      console.error("Error writing saved-images.json:", err);
+    }
+  }
 
   // API Health Check
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok", service: "Deepika Makeup Studio API" });
+  });
+
+  // Cross-Device Image Sync Endpoints
+  app.get("/api/images", (req, res) => {
+    res.json({
+      success: true,
+      images: serverImagesCache,
+      count: Object.keys(serverImagesCache).length,
+      timestamp: Date.now()
+    });
+  });
+
+  app.post("/api/images", (req, res) => {
+    try {
+      const { key, dataUrl } = req.body;
+      if (!key || typeof key !== "string" || !dataUrl) {
+        return res.status(400).json({ error: "Valid 'key' and 'dataUrl' are required." });
+      }
+      serverImagesCache[key] = dataUrl;
+      persistImagesToFile();
+      console.log(`[Cross-Device Sync] Saved image for key: ${key}`);
+      res.json({ success: true, key, timestamp: Date.now() });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to save image" });
+    }
+  });
+
+  app.post("/api/images/batch", (req, res) => {
+    try {
+      const { images } = req.body;
+      if (images && typeof images === "object") {
+        Object.assign(serverImagesCache, images);
+        persistImagesToFile();
+        return res.json({ success: true, count: Object.keys(serverImagesCache).length });
+      }
+      res.status(400).json({ error: "Invalid images object" });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to batch save images" });
+    }
+  });
+
+  app.delete("/api/images/:key", (req, res) => {
+    try {
+      const { key } = req.params;
+      if (key && serverImagesCache[key]) {
+        delete serverImagesCache[key];
+        persistImagesToFile();
+      }
+      res.json({ success: true, key });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to delete image" });
+    }
+  });
+
+  app.post("/api/images/reset", (req, res) => {
+    try {
+      serverImagesCache = {};
+      persistImagesToFile();
+      res.json({ success: true, message: "All overrides reset" });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to reset overrides" });
+    }
   });
 
   // XML Sitemap Endpoint for Search Engine Crawlers

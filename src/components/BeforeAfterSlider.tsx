@@ -90,7 +90,7 @@ export const BeforeAfterSlider: React.FC = () => {
   });
 
   useEffect(() => {
-    loadAllPersistentImages().then((allImgs) => {
+    const updatePairsFromMap = (allImgs: Record<string, string>) => {
       const pairs: Record<string, { before?: string; after?: string }> = {};
       Object.keys(allImgs).forEach((key) => {
         if (key.startsWith('ba_')) {
@@ -111,7 +111,19 @@ export const BeforeAfterSlider: React.FC = () => {
         }
       } catch {}
       setCustomPairs(pairs);
-    });
+    };
+
+    loadAllPersistentImages().then(updatePairsFromMap);
+
+    const handleSync = (e: any) => {
+      if (e.detail?.images) {
+        updatePairsFromMap(e.detail.images);
+      }
+    };
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
+    return () => {
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
+    };
   }, []);
 
   const containerRef = useRef<HTMLDivElement>(null);

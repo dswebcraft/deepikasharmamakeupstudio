@@ -18,14 +18,13 @@ export const Gallery: React.FC = () => {
   const [pickerTargetItemId, setPickerTargetItemId] = useState<string | null>(null);
 
   useEffect(() => {
-    loadAllPersistentImages().then((allImgs) => {
+    const updateImagesFromMap = (allImgs: Record<string, string>) => {
       const galleryImgs: Record<string, string> = {};
       Object.keys(allImgs).forEach((key) => {
         if (key.startsWith('gallery_')) {
           galleryImgs[key.replace('gallery_', '')] = allImgs[key];
         }
       });
-      // Also check legacy storage
       try {
         const legacy = localStorage.getItem('deepika_custom_gallery_images');
         if (legacy) {
@@ -34,7 +33,19 @@ export const Gallery: React.FC = () => {
         }
       } catch {}
       setCustomGalleryImages(galleryImgs);
-    });
+    };
+
+    loadAllPersistentImages().then(updateImagesFromMap);
+
+    const handleSync = (e: any) => {
+      if (e.detail?.images) {
+        updateImagesFromMap(e.detail.images);
+      }
+    };
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
+    return () => {
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
+    };
   }, []);
 
   const handleSelectGalleryImage = async (newUrl: string) => {

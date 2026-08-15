@@ -26,11 +26,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAIChat }) => {
       }
     });
 
+    const handleSync = (e: any) => {
+      const imgs = e.detail?.images;
+      if (imgs && imgs['hero_photo']) {
+        setHeroImage(imgs['hero_photo']);
+      }
+    };
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
+
     const handleScroll = () => {
       setScrollY(window.scrollY);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
+    };
   }, []);
 
   const handleSelectHeroImage = async (newUrl: string) => {

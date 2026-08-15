@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Upload, RotateCcw, Check, Sparkles, Image as ImageIcon } from 'lucide-react';
 import { StudioLogo } from './StudioLogo';
+import { savePersistentImage, loadPersistentImage } from '../utils/imageStorage';
 
 interface LogoManagerModalProps {
   isOpen: boolean;
@@ -8,14 +9,14 @@ interface LogoManagerModalProps {
 }
 
 export const LogoManagerModal: React.FC<LogoManagerModalProps> = ({ isOpen, onClose }) => {
-  const [logoPreview, setLogoPreview] = useState<string>(() => {
-    return localStorage.getItem('custom_studio_logo') || '';
-  });
+  const [logoPreview, setLogoPreview] = useState<string>('');
   const [previewBg, setPreviewBg] = useState<'dark' | 'light'>('dark');
   const [successMsg, setSuccessMsg] = useState(false);
 
   useEffect(() => {
-    setLogoPreview(localStorage.getItem('custom_studio_logo') || '');
+    loadPersistentImage('custom_studio_logo').then((val) => {
+      setLogoPreview(val || localStorage.getItem('custom_studio_logo') || '');
+    });
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -34,9 +35,10 @@ export const LogoManagerModal: React.FC<LogoManagerModalProps> = ({ isOpen, onCl
     }
   };
 
-  const handleSaveLogo = () => {
+  const handleSaveLogo = async () => {
     if (logoPreview) {
       try {
+        await savePersistentImage('custom_studio_logo', logoPreview);
         localStorage.setItem('custom_studio_logo', logoPreview);
         window.dispatchEvent(new Event('studio_logo_updated'));
         setSuccessMsg(true);
@@ -45,13 +47,14 @@ export const LogoManagerModal: React.FC<LogoManagerModalProps> = ({ isOpen, onCl
           onClose();
         }, 1200);
       } catch (err) {
-        console.error('Failed to save logo to localStorage:', err);
+        console.error('Failed to save logo:', err);
       }
     }
   };
 
-  const handleResetDefault = () => {
+  const handleResetDefault = async () => {
     localStorage.removeItem('custom_studio_logo');
+    await savePersistentImage('custom_studio_logo', '');
     setLogoPreview('');
     window.dispatchEvent(new Event('studio_logo_updated'));
     setSuccessMsg(true);

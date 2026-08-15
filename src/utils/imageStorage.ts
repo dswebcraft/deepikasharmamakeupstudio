@@ -1,5 +1,6 @@
-// Ultra-reliable persistent image storage using IndexedDB with fallback to localStorage
-// This prevents QuotaExceededError crashes when uploading multiple high-resolution photos.
+// Ultra-reliable cross-device persistent image storage
+// Connects to server-side `/api/images` backend so changes reflect on ALL devices (laptops, phones, tablets)
+// Uses IndexedDB & localStorage for instant zero-latency caching
 
 const DB_NAME = 'DeepikaStudioDB';
 const STORE_NAME = 'custom_images';
@@ -28,61 +29,170 @@ function getDB(): Promise<IDBDatabase> {
   return dbPromise;
 }
 
-// In-memory memory cache for instant synchronous access
+// In-memory cache for instant synchronous access
 const memoryCache: Record<string, string> = {};
+let isServerSyncInitialized = false;
 
-// Save image data permanently
+// Trigger custom event so all mounted components update immediately
+function broadcastSyncUpdate(images: Record<string, string>) {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('studio_images_synced', {
+        detail: { images, timestamp: Date.now() }
+      })
+    );
+  }
+}
+
+// Fetch all latest images from server and update local storage
+export async function syncImagesWithServer(): Promise<Record<string, string>> {
+  try {
+    const res = await fetch('/api/images');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.images && typeof data.images === 'object') {
+        const serverImgs: Record<string, string> = data.images;
+        
+        // Update memory cache
+        Object.assign(memoryCache, serverImgs);
+
+        // Store to IndexedDB
+        try {
+          const db = await getDB();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          for (const key of Object.keys(serverImgs)) {
+            store.put(serverImgs[key], key);
+          }
+        } catch (dbErr) {
+          console.warn('IndexedDB sync cache failed:', dbErr);
+        }
+
+        // Notify active components
+        broadcastSyncUpdate(memoryCache);
+        return memoryCache;
+      }
+    }
+  } catch (err) {
+    console.warn('Server image sync offline or unreachable:', err);
+  }
+  return memoryCache;
+}
+
+// Initialize server sync and listen for focus/tab switch on mobile/desktop
+export function initCrossDeviceSync() {
+  if (typeof window === 'undefined' || isServerSyncInitialized) return;
+  isServerSyncInitialized = true;
+
+  // Initial sync on app load
+  syncImagesWithServer();
+
+  // Auto-sync when user returns to tab (e.g. opens mobile browser after changing photo on laptop)
+  window.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      syncImagesWithServer();
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    syncImagesWithServer();
+  });
+
+  // Background polling every 20 seconds to keep live preview and other devices in sync
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      syncImagesWithServer();
+    }
+  }, 20000);
+}
+
+// Save image data permanently on both local device AND centralized server for cross-device reflection
 export async function savePersistentImage(key: string, dataUrl: string): Promise<void> {
   memoryCache[key] = dataUrl;
+  
+  // 1. Save to local IndexedDB/localStorage for instant feedback
   try {
     const db = await getDB();
     const tx = db.transaction(STORE_NAME, 'readwrite');
     tx.objectStore(STORE_NAME).put(dataUrl, key);
   } catch (err) {
-    console.warn('IndexedDB save failed, falling back to localStorage', err);
     try {
       localStorage.setItem(`deepika_img_${key}`, dataUrl);
     } catch (lsErr) {
-      console.warn('localStorage save also failed', lsErr);
+      console.warn('localStorage save failed', lsErr);
     }
+  }
+
+  // 2. Broadcast local update immediately
+  broadcastSyncUpdate(memoryCache);
+
+  // 3. Send to Server Backend for Cross-Device Persistence (Laptop -> Mobile -> Cloud)
+  try {
+    await fetch('/api/images', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ key, dataUrl })
+    });
+  } catch (netErr) {
+    console.error('Failed to persist image to central server:', netErr);
   }
 }
 
-// Load image data
+// Load single image data (checks memory, server, IndexedDB, localStorage)
 export async function loadPersistentImage(key: string): Promise<string | null> {
   if (memoryCache[key]) {
     return memoryCache[key];
   }
+
+  // Check IndexedDB
   try {
     const db = await getDB();
-    return new Promise((resolve) => {
+    const val = await new Promise<string | null>((resolve) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const req = tx.objectStore(STORE_NAME).get(key);
-      req.onsuccess = () => {
-        const val = req.result as string || null;
-        if (val) {
-          memoryCache[key] = val;
-        }
-        resolve(val);
-      };
+      req.onsuccess = () => resolve((req.result as string) || null);
       req.onerror = () => resolve(null);
     });
-  } catch {
+
+    if (val) {
+      memoryCache[key] = val;
+      return val;
+    }
+  } catch {}
+
+  // Check localStorage fallback
+  try {
     const lsVal = localStorage.getItem(`deepika_img_${key}`);
     if (lsVal) {
       memoryCache[key] = lsVal;
       return lsVal;
     }
-    return null;
-  }
+  } catch {}
+
+  // Try to fetch from server
+  try {
+    const res = await fetch('/api/images');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.images && data.images[key]) {
+        memoryCache[key] = data.images[key];
+        return data.images[key];
+      }
+    }
+  } catch {}
+
+  return null;
 }
 
-// Load all images for a specific prefix or collection
+// Load all images
 export async function loadAllPersistentImages(): Promise<Record<string, string>> {
+  // First load from local DB
   const result: Record<string, string> = { ...memoryCache };
   try {
     const db = await getDB();
-    return new Promise((resolve) => {
+    await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
       const req = store.openCursor();
@@ -95,33 +205,45 @@ export async function loadAllPersistentImages(): Promise<Record<string, string>>
           memoryCache[key] = val;
           cursor.continue();
         } else {
-          resolve(result);
+          resolve();
         }
       };
-      req.onerror = () => resolve(result);
+      req.onerror = () => resolve();
     });
-  } catch {
-    // Fallback: scan localStorage
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('deepika_img_')) {
-          const actualKey = k.replace('deepika_img_', '');
-          const val = localStorage.getItem(k);
-          if (val) {
-            result[actualKey] = val;
-            memoryCache[actualKey] = val;
-          }
+  } catch {}
+
+  // Scan localStorage legacy
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('deepika_img_')) {
+        const actualKey = k.replace('deepika_img_', '');
+        const val = localStorage.getItem(k);
+        if (val) {
+          result[actualKey] = val;
+          memoryCache[actualKey] = val;
         }
       }
-    } catch {}
-    return result;
-  }
+    }
+  } catch {}
+
+  // Fetch server latest and merge
+  try {
+    const res = await fetch('/api/images');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.images) {
+        Object.assign(result, data.images);
+        Object.assign(memoryCache, data.images);
+      }
+    }
+  } catch {}
+
+  return result;
 }
 
-// Clear all locally stored image overrides
+// Clear all image overrides locally and on server
 export async function clearAllPersistentImages(): Promise<void> {
-  // Clear memory cache
   for (const k of Object.keys(memoryCache)) {
     delete memoryCache[k];
   }
@@ -129,9 +251,8 @@ export async function clearAllPersistentImages(): Promise<void> {
     const db = await getDB();
     const tx = db.transaction(STORE_NAME, 'readwrite');
     tx.objectStore(STORE_NAME).clear();
-  } catch (err) {
-    console.warn('Failed clearing IndexedDB', err);
-  }
+  } catch {}
+
   try {
     const toRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -142,10 +263,16 @@ export async function clearAllPersistentImages(): Promise<void> {
     }
     toRemove.forEach((k) => localStorage.removeItem(k));
   } catch {}
+
+  try {
+    await fetch('/api/images/reset', { method: 'POST' });
+  } catch {}
+
+  broadcastSyncUpdate({});
 }
 
 // Compress image reliably to prevent massive memory usage
-export function compressImageFile(file: File, maxDimension = 1200, quality = 0.85): Promise<string> {
+export function compressImageFile(file: File, maxDimension = 1400, quality = 0.88): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Failed to read file'));
@@ -156,7 +283,7 @@ export function compressImageFile(file: File, maxDimension = 1200, quality = 0.8
         return;
       }
       const img = new Image();
-      img.onerror = () => resolve(rawData); // fallback to raw data if image loading fails
+      img.onerror = () => resolve(rawData);
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');

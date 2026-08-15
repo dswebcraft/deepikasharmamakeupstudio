@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { loadPersistentImage } from '../utils/imageStorage';
 
 interface StudioLogoProps {
   className?: string;
@@ -16,14 +17,27 @@ export const StudioLogo: React.FC<StudioLogoProps> = ({
   });
 
   useEffect(() => {
+    loadPersistentImage('custom_studio_logo').then((val) => {
+      if (val) setCustomLogoImg(val);
+    });
+
     const handleStorage = () => {
       setCustomLogoImg(localStorage.getItem('custom_studio_logo') || '');
     };
+    const handleSync = (e: any) => {
+      const imgs = e.detail?.images;
+      if (imgs && imgs['custom_studio_logo']) {
+        setCustomLogoImg(imgs['custom_studio_logo']);
+      }
+    };
+
     window.addEventListener('storage', handleStorage);
     window.addEventListener('studio_logo_updated', handleStorage);
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
     return () => {
       window.removeEventListener('storage', handleStorage);
       window.removeEventListener('studio_logo_updated', handleStorage);
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
     };
   }, []);
 

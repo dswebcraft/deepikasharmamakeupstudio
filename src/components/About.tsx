@@ -24,6 +24,17 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
         if (legacy) setCustomPhoto(legacy);
       }
     });
+
+    const handleSync = (e: any) => {
+      const imgs = e.detail?.images;
+      if (imgs && imgs['founder_photo']) {
+        setCustomPhoto(imgs['founder_photo']);
+      }
+    };
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
+    return () => {
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
+    };
   }, []);
 
   const handleSelectFounderPhoto = async (newUrl: string) => {

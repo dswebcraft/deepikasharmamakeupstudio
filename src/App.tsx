@@ -30,9 +30,14 @@ import { FAQ } from './components/FAQ';
 import { ExitIntentModal } from './components/ExitIntentModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { playClickSound, playModalOpenSound } from './utils/soundEffects';
+import { initCrossDeviceSync } from './utils/imageStorage';
 
 function AppContent() {
   const { isAdmin } = useAdmin();
+
+  React.useEffect(() => {
+    initCrossDeviceSync();
+  }, []);
   const [selectedServiceForBooking, setSelectedServiceForBooking] = useState<string>('');
   const [isAIChatOpen, setIsAIChatOpen] = useState<boolean>(false);
   const [isLogoManagerOpen, setIsLogoManagerOpen] = useState<boolean>(false);

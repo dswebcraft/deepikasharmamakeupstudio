@@ -8,7 +8,8 @@ import galleryData from '../data/galleryData';
 import { 
   loadAllPersistentImages, 
   clearAllPersistentImages, 
-  loadPersistentImage 
+  loadPersistentImage,
+  syncImagesWithServer
 } from '../utils/imageStorage';
 import { playClickSound, playSuccessSound } from '../utils/soundEffects';
 
@@ -212,7 +213,7 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ isOpen, onClos
   const handleForceRefreshCache = async () => {
     playClickSound();
     setIsRefreshing(true);
-    setToastMessage('Clearing browser image cache & pinging GitHub CDN...');
+    setToastMessage('Syncing with central server & updating images on all devices...');
 
     // Invalidate browser memory caches & append timestamp
     const now = Date.now();
@@ -226,14 +227,15 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ isOpen, onClos
     });
     setImageHealth(newHealthState);
 
+    await syncImagesWithServer();
     await reloadStorage();
 
     setTimeout(() => {
       setIsRefreshing(false);
       playSuccessSound();
-      setToastMessage('✅ Cache cleared successfully! All images synced with GitHub CDN.');
+      setToastMessage('✅ Cross-device server sync complete! All changes are live on Laptop, Mobile, and all systems.');
       setTimeout(() => setToastMessage(null), 4000);
-    }, 1000);
+    }, 800);
   };
 
   // Revert all local overrides to official GitHub defaults

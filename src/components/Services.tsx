@@ -21,14 +21,13 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking, onOpenAIChat 
   const [pickerTargetServiceId, setPickerTargetServiceId] = useState<string | null>(null);
 
   useEffect(() => {
-    loadAllPersistentImages().then((allImgs) => {
+    const updateImagesFromMap = (allImgs: Record<string, string>) => {
       const serviceImgs: Record<string, string> = {};
       Object.keys(allImgs).forEach((key) => {
         if (key.startsWith('service_')) {
           serviceImgs[key.replace('service_', '')] = allImgs[key];
         }
       });
-      // Also check legacy storage
       try {
         const legacy = localStorage.getItem('deepika_custom_service_images');
         if (legacy) {
@@ -37,7 +36,19 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking, onOpenAIChat 
         }
       } catch {}
       setCustomServiceImages(serviceImgs);
-    });
+    };
+
+    loadAllPersistentImages().then(updateImagesFromMap);
+
+    const handleSync = (e: any) => {
+      if (e.detail?.images) {
+        updateImagesFromMap(e.detail.images);
+      }
+    };
+    window.addEventListener('studio_images_synced', handleSync as EventListener);
+    return () => {
+      window.removeEventListener('studio_images_synced', handleSync as EventListener);
+    };
   }, []);
 
   const handleSelectServiceImage = async (newUrl: string) => {
