@@ -1,0 +1,80 @@
+<svg viewBox="0 0 500 550" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dsGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E28E" />
+      <stop offset="30%" stop-color="#E5B23B" />
+      <stop offset="60%" stop-color="#C88523" />
+      <stop offset="100%" stop-color="#F9E69A" />
+    </linearGradient>
+    <linearGradient id="dsGoldLight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B8" />
+      <stop offset="50%" stop-color="#E2A62C" />
+      <stop offset="100%" stop-color="#B87612" />
+    </linearGradient>
+  </defs>
+
+  {/* Double Concentric Gold Rings */}
+  <circle cx="250" cy="210" r="195" stroke="url(#dsGoldMain)" stroke-width="6" fill="none" />
+  <circle cx="250" cy="210" r="186" stroke="url(#dsGoldLight)" stroke-width="2" stroke-dasharray="8 4" fill="none" opacity="0.9" />
+
+  {/* Wave Accent lines */}
+  <path d="M 60 240 Q 180 370 435 210" stroke="url(#dsGoldMain)" stroke-width="3" fill="none" opacity="0.75" />
+  <path d="M 75 255 Q 190 380 420 225" stroke="url(#dsGoldLight)" stroke-width="1.5" fill="none" opacity="0.5" />
+
+  {/* Stylized Leaf (Left side of D) */}
+  <path
+    d="M 175 70 C 175 70 235 160 180 300 C 175 310 195 220 225 130 C 235 100 215 80 175 70 Z"
+    fill="url(#dsGoldMain)"
+  />
+  <path
+    d="M 175 70 C 205 110 215 180 185 260 C 175 280 165 180 175 70 Z"
+    fill="url(#dsGoldLight)"
+    opacity="0.85"
+  />
+
+  {/* Graceful 'D' Loop */}
+  <path
+    d="M 195 95 C 360 95 380 295 195 295 C 185 295 185 278 200 278 C 335 278 330 112 195 112 Z"
+    fill="url(#dsGoldMain)"
+  />
+
+  {/* Interlocking 'S' */}
+  <text
+    x="280"
+    y="252"
+    font-family="Cinzel, Cormorant Garamond, serif"
+    font-size="160"
+    font-weight="bold"
+    fill="url(#dsGoldLight)"
+    stroke="#4A2F00"
+    stroke-width="3"
+  >
+    S
+  </text>
+
+  {/* Bottom Typography */}
+  <text
+    x="250"
+    y="460"
+    text-anchor="middle"
+    font-family="Cinzel, Playfair Display, serif"
+    font-size="34"
+    font-weight="bold"
+    letter-spacing="5"
+    fill="url(#dsGoldMain)"
+  >
+    DEEPIKA SHARMA
+  </text>
+  <text
+    x="250"
+    y="500"
+    text-anchor="middle"
+    font-family="Cinzel, Cormorant Garamond, serif"
+    font-size="24"
+    font-weight="600"
+    letter-spacing="3"
+    fill="url(#dsGoldLight)"
+  >
+    Makeup Studio & Academy
+  </text>
+</svg>

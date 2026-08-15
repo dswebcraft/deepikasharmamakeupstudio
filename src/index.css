@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #FFF0B5 0%, #E6C200 35%, #FAD961 70%, #B8860B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-gradient-bg {
+    background: linear-gradient(135deg, #F5D061 0%, #E6C200 50%, #C5A059 100%);
+  }
+
+  .gold-gradient-border {
+    border-image: linear-gradient(to right, #e6c200, #fad961, #b8860b) 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.8s infinite ease-in-out;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Minimalist Light Theme Overrides */
+html.theme-light,
+html.theme-light body {
+  background-color: #FAF9F5;
+  color: #1C1917;
+  color-scheme: light;
+}
+
+html.theme-light .bg-neutral-950 {
+  background-color: #FAF9F5 !important;
+}
+
+html.theme-light .bg-neutral-950\/95,
+html.theme-light .bg-neutral-950\/98 {
+  background-color: rgba(250, 249, 245, 0.95) !important;
+}
+
+html.theme-light .bg-neutral-900,
+html.theme-light .bg-neutral-900\/90,
+html.theme-light .bg-neutral-900\/80,
+html.theme-light .bg-neutral-900\/60 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 10px 30px -10px rgba(180, 83, 9, 0.08);
+}
+
+html.theme-light .bg-neutral-800 {
+  background-color: #F3F0E6 !important;
+}
+
+html.theme-light .text-amber-100,
+html.theme-light .text-neutral-100,
+html.theme-light .text-neutral-200 {
+  color: #1C1917 !important;
+}
+
+html.theme-light .text-neutral-300,
+html.theme-light .text-neutral-400 {
+  color: #44403C !important;
+}
+
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+html.theme-light .border-amber-500\/20,
+html.theme-light .border-amber-500\/30,
+html.theme-light .border-amber-500\/40,
+html.theme-light .border-neutral-800 {
+  border-color: rgba(217, 119, 6, 0.25) !important;
+}
+
+html.theme-light .gold-gradient-text {
+  background: linear-gradient(135deg, #78350F 0%, #B45309 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.theme-light input,
+html.theme-light select,
+html.theme-light textarea {
+  background-color: #FAF9F5 !important;
+  color: #1C1917 !important;
+  border-color: rgba(217, 119, 6, 0.3) !important;
+}
+
+html.theme-light input::placeholder,
+html.theme-light textarea::placeholder {
+  color: #78716C !important;
+}
+
+/* Smooth transition between themes */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Print Styles for Appointment Summaries */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-booking-summary,
+  #printable-booking-summary * {
+    visibility: visible;
+  }
+  #printable-booking-summary {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #d97706 !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+

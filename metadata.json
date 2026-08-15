@@ -1,0 +1,6 @@
+{
+  "name": "Deepika Makeup Studio & Academy",
+  "description": "Professional makeup studio and training academy featuring bridal & party makeup, courses, client gallery, WhatsApp appointment booking, secure owner portal, and Deepika AI Beauty Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
