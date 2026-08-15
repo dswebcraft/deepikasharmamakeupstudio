@@ -125,7 +125,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking, onOpenAIChat 
                   decoding="async"
                   onError={(e) => {
                     // Fallback to high-quality bridal image if any broken URL is loaded
-                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop";
+                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop";
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent" />

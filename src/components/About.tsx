@@ -63,6 +63,9 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
                   alt={`${BUSINESS_FOUNDER} - Lakmé Academy Certified Celebrity Makeup Artist`}
                   className="w-full h-full object-cover object-top filter brightness-105"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop";
+                  }}
                 />
 
                 {/* Upload Overlay Button (Admin Only) */}

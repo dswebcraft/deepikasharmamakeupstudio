@@ -33,24 +33,24 @@ export const defaultPairs: BeforeAfterPair[] = [
     id: 'pair-1',
     title: 'Royal HD Bridal Transformation',
     category: 'Bridal',
-    beforeImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%20before.jpg',
-    afterImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%201.jpg',
+    beforeImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop',
+    afterImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop',
     description: 'Uneven skin tone corrected with 4K HD foundation base, custom cut-crease gold eye artistry, and royal lehenga draping.'
   },
   {
     id: 'pair-2',
     title: 'Silicone Airbrush Waterproof Glam',
     category: 'Airbrush',
-    beforeImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Party%20Makeup%20Brabanki%2016.jpg',
-    afterImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%206.jpg',
+    beforeImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop',
+    afterImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop',
     description: 'Featherlight silicone airbrush finish providing 16+ hours sweat-proof, tear-resistant coverage with zero caking.'
   },
   {
     id: 'pair-3',
     title: 'Soft Peach Engagement Dewy Glow',
     category: 'Engagement',
-    beforeImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Party%20Makeup%20Brabanki%202.jpg',
-    afterImage: 'https://raw.githubusercontent.com/dswebcraft/deepikasharmamakeupstudio/main/public/images/Deepikamakeupstudiobbk%20Bridal%20Makeup%20Brabanki%2024.jpg',
+    beforeImage: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop',
+    afterImage: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop',
     description: 'Hydrating base prep with soft pink blush and subtle winged eyeliner for an effortless pre-wedding look.'
   }
 ];
