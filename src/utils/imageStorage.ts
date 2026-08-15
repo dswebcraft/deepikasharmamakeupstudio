@@ -192,3 +192,31 @@ export function compressImageFile(file: File, maxDimension = 1200, quality = 0.8
     reader.readAsDataURL(file);
   });
 }
+
+/**
+ * Converts any Google Drive sharing link or file ID into a high-speed direct CDN image URL
+ * that renders reliably on all mobile and desktop browsers.
+ */
+export function formatGoogleDriveDirectUrl(url: string): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+
+  // Match /file/d/FILE_ID
+  const fileDMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileDMatch && fileDMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${fileDMatch[1]}`;
+  }
+
+  // Match ?id=FILE_ID or &id=FILE_ID
+  const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (idMatch && idMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+  }
+
+  // Match raw Google Drive ID (typically 25+ alphanumeric chars)
+  if (/^[a-zA-Z0-9_-]{25,}$/.test(trimmed)) {
+    return `https://lh3.googleusercontent.com/d/${trimmed}`;
+  }
+
+  return trimmed;
+}
